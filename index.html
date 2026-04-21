@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>studio shmmm</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500&family=Averia+Serif+Libre&display=swap" rel="stylesheet" />
+  <link href="./css/main.css" rel="stylesheet" />
+</head>
+<body>
+
+  <header>
+    <span class="logo">studio shmmm</span>
+    <a href="#contact" class="btn">Get started</a>
+  </header>
+
+  <main>
+
+    <section class="hero">
+      <h1>Affordable websites,<br>made just for you.</h1>
+      <p class="hero-sub">No upfront costs &nbsp;•&nbsp; Ongoing maintenance &nbsp;•&nbsp; Just $50/month</p>
+    </section>
+
+    <section class="marquee fade-in" aria-label="Work examples">
+      <div class="marquee-track">
+        <div class="work-img" style="background-image: url('./images/julia.png')"></div>
+        <div class="work-img" style="background-image: url('./images/mark.png')"></div>
+        <div class="work-img" style="background-image: url('./images/onandom.png')"></div>
+        <div class="work-img" style="background-image: url('./images/pourhouse.png')"></div>
+        <div class="work-img" style="background-image: url('./images/web-all 1.png')"></div>
+        <div class="work-img" style="background-image: url('./images/julia.png')"></div>
+        <div class="work-img" style="background-image: url('./images/mark.png')"></div>
+        <div class="work-img" style="background-image: url('./images/onandom.png')"></div>
+        <div class="work-img" style="background-image: url('./images/pourhouse.png')"></div>
+        <div class="work-img" style="background-image: url('./images/web-all 1.png')"></div>
+      </div>
+    </section>
+
+    <section class="offer-card fade-in" id="pricing">
+      <div class="offer-cols">
+        <div class="offer-col">
+          <p class="offer-col-title">Made for you</p>
+          <p class="offer-col-body">Custom-designed to fit your brand, your tone, and your customers.</p>
+        </div>
+        <div class="offer-col">
+          <p class="offer-col-title">Live in 2 weeks</p>
+          <p class="offer-col-body">From first conversation to a published website, in two weeks.</p>
+        </div>
+        <div class="offer-col">
+          <p class="offer-col-title">Managed for you</p>
+          <p class="offer-col-body">Updates, hosting, domain, SSL, and support — all included.</p>
+        </div>
+      </div>
+      <div class="offer-bottom">
+        <p class="offer-price-line">$50 / month &mdash; no setup fees, no contracts, cancel anytime.</p>
+        <a href="mailto:hello@studioshmmm.com" class="btn">Get in touch</a>
+      </div>
+    </section>
+
+    <section class="who-for fade-in">
+      <p>Built for small, local businesses&mdash;like yours.</p>
+    </section>
+
+    <section class="faq-section fade-in" id="faq">
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-question">What's included in the $50/month?<span class="faq-icon"></span></button>
+          <div class="faq-answer"><div class="faq-answer-inner">Everything you need to get online: a custom-designed website, hosting, domain setup, SSL, a contact form, Google Analytics, and ongoing maintenance. We keep it updated so you don't have to.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Do I own my website?<span class="faq-icon"></span></button>
+          <div class="faq-answer"><div class="faq-answer-inner">Yes — if you ever decide to leave, we'll hand over all the files. The design is yours.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">How long does it take to go live?<span class="faq-icon"></span></button>
+          <div class="faq-answer"><div class="faq-answer-inner">Most sites are live within two weeks of us receiving your details and content.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Can I cancel anytime?<span class="faq-icon"></span></button>
+          <div class="faq-answer"><div class="faq-answer-inner">Yes, no contracts and no cancellation fees. Just give us a month's notice.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">What if I want changes after the site is live?<span class="faq-icon"></span></button>
+          <div class="faq-answer"><div class="faq-answer-inner">Updates and changes are included in your monthly plan. Just message us and we'll take care of it.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Do you handle the domain and hosting?<span class="faq-icon"></span></button>
+          <div class="faq-answer"><div class="faq-answer-inner">Yes — hosting and domain setup are included. We handle the technical side so you don't need to.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta fade-in" id="contact">
+      <p class="cta-stats">$0 upfront · live in 2 weeks · unlimited revisions · 24/7 support</p>
+      <a href="mailto:hello@studioshmmm.com" class="cta-link">Get in touch →</a>
+    </section>
+
+  </main>
+
+  <footer>
+    <span class="logo">studio shmmm</span>
+    <nav class="footer-links">
+      <a href="#pricing">Pricing</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="#faq">FAQ</a>
+      <a href="mailto:hello@studioshmmm.com">Contact</a>
+    </nav>
+    <span class="footer-copy">&copy; 2025 studio shmmm</span>
+  </footer>
+
+  <script>
+    const fadeObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); fadeObserver.unobserve(e.target); }
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.fade-in').forEach(el => fadeObserver.observe(el));
+
+    document.querySelectorAll('.faq-question').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.faq-item');
+        const answer = item.querySelector('.faq-answer');
+        const isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(i => {
+          i.classList.remove('open');
+          i.querySelector('.faq-answer').style.maxHeight = '0';
+        });
+        if (!isOpen) {
+          item.classList.add('open');
+          answer.style.maxHeight = answer.scrollHeight + 'px';
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>

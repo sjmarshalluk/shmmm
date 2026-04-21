@@ -1,0 +1,409 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --ink: rgba(40, 39, 39, 1);
+  --muted: rgba(140, 138, 138, 1);
+  --surface: rgba(245, 245, 245, 1);
+  --border: rgba(229, 229, 229, 1);
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 400;
+  color: var(--ink);
+  background: #fff;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+/* --- Header --- */
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 48px;
+  position: relative;
+}
+
+header .btn {
+  position: absolute;
+  right: 48px;
+}
+
+.logo {
+  font-family: 'Averia Serif Libre', serif;
+  font-size: 20px;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+
+/* --- Button --- */
+
+.btn {
+  display: inline-block;
+  padding: 10px 22px;
+  border: 1.5px solid var(--border);
+  border-radius: 100px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 14px;
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color 0.2s;
+}
+
+.btn:hover { border-color: var(--ink); }
+
+/* --- Hero --- */
+
+.hero {
+  padding: 80px 48px 72px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.hero h1 {
+  font-size: clamp(44px, 6.5vw, 88px);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  margin-bottom: 24px;
+}
+
+.hero-sub {
+  font-size: clamp(15px, 1.4vw, 19px);
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+/* --- Work marquee --- */
+
+.marquee {
+  width: 100%;
+  overflow: hidden;
+  padding: 56px 0;
+}
+
+.marquee-track {
+  display: flex;
+  gap: 16px;
+  width: max-content;
+  animation: marquee 40s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.work-img {
+  width: 394px;
+  height: 312px;
+  flex-shrink: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.placeholder-a { background-color: #ede9e3; }
+.placeholder-b { background-color: #e3e8ed; }
+.placeholder-c { background-color: #e8e3ed; }
+
+/* --- Scroll fade-ins --- */
+
+.fade-in {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* --- Who this is for --- */
+
+.who-for {
+  padding: 80px 48px;
+}
+
+.who-for p {
+  font-size: clamp(40px, 5.5vw, 64px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+/* --- Offer card --- */
+
+.offer-card {
+  background: var(--surface);
+  border-radius: 28px;
+  margin: 96px auto;
+  width: 64%;
+  padding: 80px 56px;
+}
+
+.offer-cols {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  max-width: 960px;
+  margin: 0 auto 64px;
+}
+
+.offer-col {
+  padding: 0 40px;
+  text-align: left;
+}
+
+.offer-col + .offer-col {
+  border-left: 1px solid var(--border);
+}
+
+.offer-col:first-child {
+  padding-left: 0;
+}
+
+.offer-col-title {
+  font-size: 26px;
+  font-weight: 500;
+  margin-bottom: 14px;
+}
+
+.offer-col-body {
+  font-size: 22px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.offer-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  border-top: 1px solid var(--border);
+  padding-top: 48px;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.offer-price-line {
+  font-size: 20px;
+  color: var(--muted);
+}
+
+/* --- FAQ --- */
+
+.faq-section {
+  padding: 72px 48px;
+}
+
+.faq-list {
+  max-width: 680px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--border);
+}
+
+.faq-question {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  font-family: 'Outfit', sans-serif;
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--ink);
+  gap: 16px;
+}
+
+.faq-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.faq-icon::before,
+.faq-icon::after {
+  content: '';
+  position: absolute;
+  background: var(--muted);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.faq-icon::before { width: 10px; height: 1.5px; }
+.faq-icon::after  { width: 1.5px; height: 10px; transition: transform 0.25s; }
+
+.faq-item.open .faq-icon::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease;
+}
+
+.faq-answer-inner {
+  padding-bottom: 28px;
+  font-size: 20px;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+/* --- CTA --- */
+
+.cta {
+  background: var(--ink);
+  padding: 80px 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+
+.cta-stats {
+  font-size: 20px;
+  color: rgba(255, 255, 255, 0.35);
+  letter-spacing: 0.01em;
+}
+
+.cta-link {
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  color: #fff;
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+
+.cta-link:hover { opacity: 0.6; }
+
+/* --- Footer --- */
+
+footer {
+  background: var(--ink);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 36px 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+footer .logo {
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 18px;
+}
+
+.footer-links {
+  display: flex;
+  gap: 24px;
+}
+
+.footer-links a {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.3);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.footer-links a:hover { color: rgba(255, 255, 255, 0.7); }
+
+.footer-copy {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.18);
+}
+
+/* --- Responsive --- */
+
+@media (max-width: 768px) {
+  header {
+    padding: 18px 20px;
+  }
+
+  header .btn {
+    right: 20px;
+  }
+
+  .hero {
+    padding: 60px 24px 56px;
+  }
+
+  .marquee {
+    padding: 40px 0;
+  }
+
+  .offer-card {
+    margin: 56px 16px;
+    border-radius: 20px;
+    padding: 48px 28px;
+    width: auto;
+  }
+
+  .offer-cols {
+    grid-template-columns: 1fr;
+    margin-bottom: 48px;
+  }
+
+  .offer-col,
+  .offer-col + .offer-col,
+  .offer-col:first-child {
+    padding: 28px 0 0;
+    border-left: none;
+    border-top: 1px solid var(--border);
+  }
+
+  .offer-col:first-child {
+    border-top: none;
+    padding-top: 0;
+  }
+
+  .faq-section {
+    padding: 56px 24px;
+  }
+
+  .cta {
+    padding: 64px 24px;
+  }
+
+  footer {
+    padding: 32px 24px;
+  }
+
+  .footer-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+  }
+}
