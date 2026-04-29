@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Templates — studio shmmm</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500&family=Averia+Serif+Libre&display=swap" rel="stylesheet" />
+  <link href="./css/main.css" rel="stylesheet" />
+  <style>
+    /* --- Page header --- */
+    .page-hero {
+      padding: 72px 48px 56px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .page-hero h1 {
+      font-size: clamp(36px, 5vw, 64px);
+      font-weight: 500;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+    .page-hero p {
+      font-size: 18px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* --- Filters --- */
+    .filters {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 0 48px 56px;
+    }
+    .filter-btn {
+      padding: 8px 18px;
+      border: 1.5px solid var(--border);
+      border-radius: 100px;
+      background: none;
+      font-family: 'Outfit', sans-serif;
+      font-size: 14px;
+      color: var(--muted);
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+    }
+    .filter-btn:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+    .filter-btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #fff;
+    }
+
+    /* --- Template grid --- */
+    .templates-section {
+      padding: 0 48px 120px;
+    }
+    .template-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .template-card {
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: border-color 0.2s, transform 0.2s;
+      cursor: pointer;
+      text-align: left;
+    }
+    .template-card:hover {
+      border-color: var(--ink);
+      transform: translateY(-3px);
+    }
+    .template-card[data-hidden] {
+      display: none;
+    }
+
+    /* --- Preview mockup --- */
+    .template-preview {
+      width: 100%;
+      height: 220px;
+      position: relative;
+      overflow: hidden;
+    }
+    .mock-nav {
+      height: 32px;
+      display: flex;
+      align-items: center;
+      padding: 0 14px;
+      gap: 8px;
+      position: relative;
+      z-index: 1;
+    }
+    .mock-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      opacity: 0.35;
+      background: currentColor;
+    }
+    .mock-logo {
+      height: 7px;
+      width: 48px;
+      border-radius: 3px;
+      opacity: 0.5;
+      background: currentColor;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .mock-hero {
+      padding: 10px 14px 8px;
+    }
+    .mock-h1 {
+      height: 14px;
+      width: 70%;
+      border-radius: 4px;
+      margin-bottom: 7px;
+      opacity: 0.5;
+      background: currentColor;
+    }
+    .mock-h1-small {
+      height: 14px;
+      width: 50%;
+      border-radius: 4px;
+      margin-bottom: 10px;
+      opacity: 0.5;
+      background: currentColor;
+    }
+    .mock-sub {
+      height: 7px;
+      width: 55%;
+      border-radius: 3px;
+      opacity: 0.25;
+      background: currentColor;
+      margin-bottom: 14px;
+    }
+    .mock-btn {
+      height: 18px;
+      width: 72px;
+      border-radius: 100px;
+      opacity: 0.3;
+      border: 1.5px solid currentColor;
+    }
+    .mock-img {
+      height: 80px;
+      border-radius: 10px;
+      opacity: 0.18;
+      background: currentColor;
+      margin: 0 14px;
+    }
+    .mock-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin: 8px 14px 0;
+    }
+    .mock-card {
+      height: 44px;
+      border-radius: 8px;
+      opacity: 0.15;
+      background: currentColor;
+    }
+
+    /* Color themes */
+    .theme-sage   { background: #e8ede7; color: #2d4a2e; }
+    .theme-stone  { background: #ede9e4; color: #3d2e22; }
+    .theme-sky    { background: #e4ecf4; color: #1a3a5c; }
+    .theme-rose   { background: #f4e8e8; color: #5c1a2a; }
+    .theme-sand   { background: #f2ede5; color: #4a3a20; }
+    .theme-mint   { background: #e4f0ec; color: #1a4a3a; }
+    .theme-slate  { background: #e7eaed; color: #1e2d3a; }
+    .theme-blush  { background: #f5e8ef; color: #4a1a30; }
+    .theme-ochre  { background: #f0ebe0; color: #4a3810; }
+    .theme-teal   { background: #e3eeed; color: #133636; }
+    .theme-plum   { background: #ece8f2; color: #2e1a4a; }
+    .theme-clay   { background: #ede8e4; color: #3a2418; }
+
+    /* --- Card body --- */
+    .template-info {
+      padding: 18px 20px 20px;
+    }
+    .template-category {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .template-name {
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--ink);
+      letter-spacing: -0.015em;
+      margin-bottom: 14px;
+    }
+    .template-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .template-tag {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .template-cta {
+      font-size: 13px;
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1px;
+      transition: border-color 0.2s;
+    }
+    .template-cta:hover {
+      border-color: var(--ink);
+    }
+
+    /* --- Empty state --- */
+    .no-results {
+      display: none;
+      grid-column: 1 / -1;
+      padding: 80px 0;
+      color: var(--muted);
+      font-size: 18px;
+    }
+    .no-results.visible {
+      display: block;
+    }
+
+    /* --- Responsive --- */
+    @media (max-width: 1024px) {
+      .template-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 768px) {
+      .page-hero {
+        padding: 56px 24px 40px;
+      }
+      .filters {
+        padding: 0 24px 40px;
+        justify-content: flex-start;
+      }
+      .templates-section {
+        padding: 0 24px 80px;
+      }
+      .template-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="./index.html" class="logo">studio shmmm</a>
+  </header>
+
+  <main>
+
+    <section class="page-hero">
+      <h1>Website templates</h1>
+      <p>Browse ready-made designs across different industries. Every template is fully customised to your brand before launch.</p>
+    </section>
+
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="home-services">Home Services</button>
+      <button class="filter-btn" data-filter="health-wellbeing">Health &amp; Wellbeing</button>
+      <button class="filter-btn" data-filter="food-drink">Food &amp; Drink</button>
+      <button class="filter-btn" data-filter="beauty-lifestyle">Beauty &amp; Lifestyle</button>
+      <button class="filter-btn" data-filter="professional-services">Professional Services</button>
+      <button class="filter-btn" data-filter="fitness-sport">Fitness &amp; Sport</button>
+    </div>
+
+    <section class="templates-section">
+      <div class="template-grid" id="templateGrid">
+
+        <!-- Home Services -->
+        <div class="template-card" data-category="home-services">
+          <div class="template-preview theme-stone">
+            <div class="mock-nav"><div class="mock-dot"></div><div class="mock-dot"></div><div class="mock-dot"></div><div class="mock-logo"></div></div>
+            <div class="mock-hero"><div class="mock-h1"></div><div class="mock-h1-small"></div><div class="mock-sub"></div><div class="mock-btn"></div></div>
+            <div class="mock-cards"><div class="mock-card"></div><div class="mock-card"></div><div class="mock-card"></div></div>
+          </div>
+          <div class="template-info">
+            <p class="template-category">Home Services</p>
+            <p class="template-name">Plumb &amp; Fix</p>
+            <div class="template-footer">
+              <span class="template-tag">Plumbers &amp; tradespeople</span>
+              <a href="#" class="template-cta">Preview →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="template-card" data-category="home-services">
+          <div class="template-preview theme-sage">
+            <div class="mock-nav"><div class="mock-dot"></div><div class="mock-dot"></div><div class="mock-dot"></div><div class="mock-logo"></div></div>
+            <div class="mock-img"></div>
+            <div class="mock-hero" style="padding-top:10px"><div class="mock-h1"></div><div class="mock-sub"></div><div class="mock-btn"></div></div>
+          </div>
+          <div class="template-info">
+            <p class="template-category">Home Services</p>
+            <p class="template-name">The Garden Room</p>
+            <div class="template-footer">
+              <span class="template-tag">Landscaping &amp; gardening</span>
+              <a href="#" class="template-cta">Preview →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="template-card" data-category="home-services">
+          <div class="template-preview theme-sky">
+            <div class="mock-nav"><div class="mock-dot"></div><div class="mock-dot"></div><div class="mock-dot"></div><div class="mock-logo"></div></div>
+            <div class="mock-hero"><div class="mock-h1"></div><div class="mock-h1-small"></div><div class="mock-sub"></div><div class="mock-btn"></div></div>
+            <div class="mock-cards"><div class="mock-card"></div><div class="mock-card"></div><div class="mock-card"></div></div>
+          </div>
+          <div class="template-info">
+            <p class="template-category">Home Services</p>
+            <p class="template-name">Bright Clean</p>
+            <div class="template-footer">
+              <span class="template-tag">Cleaning services</span>
+              <a href="#" class="template-cta">Preview →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Health & Wellbeing -->
+        <div class="template-card" data-category="health-wellbeing">
+          <div class="template-preview theme-mint">
+            <div class="mock-nav"><div class="mock-dot"></div><div class="mock-dot"></div><div class="mock-dot"></div><div class="mock-logo"></div></div>
+            <div class="mock-img" style="height:90px"></div>
+            <div class="mock-hero" style="padding-top:10px"><div class="mock-h1"></div><div class="mock-sub"></div></div>
+          </div>
+          <div class="template-info">
+            <p class="template-category">Health &amp; Wellbeing</p>
+            <p class="template-name">Restore &amp; Thrive</p>
+            <div class="template-footer">
+              <span class="template-tag">Physio &amp; therapy</span>
+              <a href="#" class="template-cta">Preview →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="template-card" data-category="health-wellbeing">
+          <div class="template-preview theme-blush">
+            <div class="mock-nav"><div class="mock-dot"></div><div class="mock-dot"></div><div class="mock-dot"></div><div class="mock-logo"></div></div>
+            <div class="mock-hero"><div class="mock-h1"></div><div class="mock-h1-small"></div><div class="mock-sub"></div><div class="mock-btn"></div></div>
+            <div class="mock-cards"><div class="mock-card"></div><div class="mock-card"></div><div class="mock-card"></div></div>
+          </div>
+          <div class="template-info">
+            <p class="template-category">Health &amp; Wellbeing</p>
+            <p class="template-name">Flow Yoga</p>
+            <div class="template-footer">
+              <span class="template-tag">Yoga &amp; pilates studios</span>
+              <a href="#" class="template-cta">Preview →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="template-card" data-category="health-wellbeing">
+          <div class="template-preview theme-slate">
+            <div class="mock-nav"><div class="mock-dot"></div><div class="mock-dot"></div><div class="mock-dot"></div><div class="mock-logo"></div></div>
+            <div class="mock-img"></div>
+            <div class="mock-hero" style="padding-top:10px"><div class="mock-h1"></div><div class="mock-sub"></div><div class="mock-btn"></div></div>
+          </div>
+          <div class="template-info">
+            <p class="template-category">Health &amp; Wellbeing</p>
+            <p class="template-name">Mindful Space</p>
+            <div class="template-footer">
+              <span class="template-tag">Counsellors &amp; therapists</span>
+              <a href="#" class="template-cta">Preview →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Food & Drink -->
+        <div class="template-card" data-category="food-drink">
+          <div class="template-preview theme-ochre">
+            <div class="mock-nav"><div class="mock-dot"></div><div class="mock-dot"></div><div class="mock-dot"></div><div class="mock-logo"></div></div>
+            <div class="mock-img" style="height:90px"></div>
+            <div class="mock-hero" style="padding-top:10px"><div class="mock-h1"></div><div class="mock-sub"></div><div class="mock-btn"></div></div>
+          </div>
+          <div class="template-info">
+            <p class="template-category">Food &amp; Drink</p>
+            <p class="template-name">The Pour House</p>
+            <div class="template-footer">
+              <span class="template-tag">Bars &amp; pubs</span>
+              <a href="#" class="template-cta">Preview →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="template-card" data-category="food-drink">
+          <div class="template-preview theme-rose">
+            <div class="mock-nav"><div class="mock-dot"></div><div class="mock-dot"></div><div class="mock-dot"></div><div class="mock-logo"></div></div>
+            <div class="mock-hero"><div class="mock-h1"></div><div class="mock-h1-small"></div><div class="mock-sub"></div><div class="mock-btn"></div></div>
+            <div class="mock-cards"><div class="mock-card"></div><div class="mock-card"></div><div class="mock-card"></div></div>
+          </div>
+          <div class="template-info">
+            <p class="template-category">Food &amp; Drink</p>
+            <p class="template-name">Bloom Bakery</p>
+            <div class="template-footer">
+              <span class="template-tag">Bakeries &amp; cafes</span>
+              <a href="#" class="template-cta">Preview →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="template-card" data-category="food-drink">
+          <div class="template-preview theme-clay">
+            <div class="mock-nav"><div class="mock-dot"></div><div class="mock-dot"></div><div class="mock-dot"></div><div class="mock-logo"></div></div>
+            <div class="mock-img" style="height:80px"></div>
+            <div class="mock-hero" style="padding-top:10px"><div class="mock-h1"></div><div class="mock-sub"></div><div class="mock-btn"></div></div>
+          </div>
+          <div class="template-info">
+            <p class="template-category">Food &amp; Drink</p>
+            <p class="template-name">Corner Table</p>
+            <div class="template-footer">
+              <span class="template-tag">Restaurants &amp; bistros</span>
+              <a href="#" class="template-cta">Preview →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Beauty & Lifestyle -->
+        <div class="template-card" data-category="beauty-lifestyle">
+          <div class="template-preview theme-blush">
+            <div class="mock-nav"><div class="mock-dot"></div><div class="mock-dot"></div><div class="mock-dot"></div><div class="mock-logo"></div></div>
+            <div class="mock-img" style="height:90px"></div>
+            <div class="mock-hero" style="padding-top:10px"><div class="mock-h1"></div><div class="mock-sub"></div><div class="mock-btn"></div></div>
+          </div>
+          <div class="template-info">
+            <p class="template-category">Beauty &amp; Lifestyle</p>
+            <p class="template-name">Glow Studio</p>
+            <div class="template-footer">
+              <span class="template-tag">Salons &amp; beauty therapists</span>
+              <a href="#" class="template-cta">Preview →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="template-card" data-category="beauty-lifestyle">
+          <div class="template-preview theme-plum">
+            <div class="mock-nav"><div class="mock-dot"></div><div class="mock-dot"></div><div class="mock-dot"></div><div class="mock-logo"></div></div>
+            <div class="mock-hero"><div class="mock-h1"></div><div class="mock-h1-small"></div><div class="mock-sub"></div><div class="mock-btn"></div></div>
+            <div class="mock-cards"><div class="mock-card"></div><div class="mock-card"></div><div class="mock-card"></div></div>
+          </div>
+          <div class="template-info">
+            <p class="template-category">Beauty &amp; Lifestyle</p>
+            <p class="template-name">Ether &amp; Mane</p>
+            <div class="template-footer">
+              <span class="template-tag">Hairdressers &amp; barbers</span>
+              <a href="#" class="template-cta">Preview →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Professional Services -->
+        <div class="template-card" data-category="professional-services">
+          <div class="template-preview theme-slate">
+            <div class="mock-nav"><div class="mock-dot"></div><div class="mock-dot"></div><div class="mock-dot"></div><div class="mock-logo"></div></div>
+            <div class="mock-hero"><div class="mock-h1"></div><div class="mock-h1-small"></div><div class="mock-sub"></div><div class="mock-btn"></div></div>
+            <div class="mock-cards"><div class="mock-card"></div><div class="mock-card"></div><div class="mock-card"></div></div>
+          </div>
+          <div class="template-info">
+            <p class="template-category">Professional Services</p>
+            <p class="template-name">Sharp &amp; Co.</p>
+            <div class="template-footer">
+              <span class="template-tag">Accountants &amp; consultants</span>
+              <a href="#" class="template-cta">Preview →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="template-card" data-category="professional-services">
+          <div class="template-preview theme-sky">
+            <div class="mock-nav"><div class="mock-dot"></div><div class="mock-dot"></div><div class="mock-dot"></div><div class="mock-logo"></div></div>
+            <div class="mock-img"></div>
+            <div class="mock-hero" style="padding-top:10px"><div class="mock-h1"></div><div class="mock-sub"></div><div class="mock-btn"></div></div>
+          </div>
+          <div class="template-info">
+            <p class="template-category">Professional Services</p>
+            <p class="template-name">Meridian Law</p>
+            <div class="template-footer">
+              <span class="template-tag">Solicitors &amp; legal services</span>
+              <a href="#" class="template-cta">Preview →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fitness & Sport -->
+        <div class="template-card" data-category="fitness-sport">
+          <div class="template-preview theme-teal">
+            <div class="mock-nav"><div class="mock-dot"></div><div class="mock-dot"></div><div class="mock-dot"></div><div class="mock-logo"></div></div>
+            <div class="mock-img" style="height:90px"></div>
+            <div class="mock-hero" style="padding-top:10px"><div class="mock-h1"></div><div class="mock-sub"></div><div class="mock-btn"></div></div>
+          </div>
+          <div class="template-info">
+            <p class="template-category">Fitness &amp; Sport</p>
+            <p class="template-name">Iron &amp; Run</p>
+            <div class="template-footer">
+              <span class="template-tag">Personal trainers &amp; gyms</span>
+              <a href="#" class="template-cta">Preview →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="template-card" data-category="fitness-sport">
+          <div class="template-preview theme-stone">
+            <div class="mock-nav"><div class="mock-dot"></div><div class="mock-dot"></div><div class="mock-dot"></div><div class="mock-logo"></div></div>
+            <div class="mock-hero"><div class="mock-h1"></div><div class="mock-h1-small"></div><div class="mock-sub"></div><div class="mock-btn"></div></div>
+            <div class="mock-cards"><div class="mock-card"></div><div class="mock-card"></div><div class="mock-card"></div></div>
+          </div>
+          <div class="template-info">
+            <p class="template-category">Fitness &amp; Sport</p>
+            <p class="template-name">Form &amp; Field</p>
+            <div class="template-footer">
+              <span class="template-tag">Sports coaches &amp; clubs</span>
+              <a href="#" class="template-cta">Preview →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="no-results" id="noResults">No templates in this category yet — more coming soon.</div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <span class="logo">studio shmmm</span>
+    <nav class="footer-links">
+      <a href="./index.html#pricing">Pricing</a>
+      <a href="./index.html#how-it-works">How it works</a>
+      <a href="./index.html#faq">FAQ</a>
+      <a href="mailto:hello@studioshmmm.com">Contact</a>
+    </nav>
+    <span class="footer-copy">&copy; 2025 studio shmmm</span>
+  </footer>
+
+  <script>
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.template-card');
+    const noResults = document.getElementById('noResults');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        let visible = 0;
+        cards.forEach(card => {
+          const match = filter === 'all' || card.dataset.category === filter;
+          card.toggleAttribute('data-hidden', !match);
+          if (match) visible++;
+        });
+
+        noResults.classList.toggle('visible', visible === 0);
+      });
+    });
+  </script>
+
+</body>
+</html>
